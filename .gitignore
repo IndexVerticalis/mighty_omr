@@ -1,0 +1,6 @@
+experiments/
+data/raw/
+data/processed/
+*.pth
+*.ckpt
+*.log
