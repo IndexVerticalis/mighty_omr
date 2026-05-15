@@ -1,6 +1,5 @@
-experiments/
-data/raw/
-data/processed/
+data/
 *.pth
 *.ckpt
 *.log
+*.tar.gz
