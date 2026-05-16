@@ -24,8 +24,25 @@ class OBBExtractor:
     def _load_and_filter(self, json_file):
         with open(json_file) as f:
             raw = json.load(f)
+        
         images = raw.get('images', {})
+        if isinstance(images, list):
+            new_images = {}
+            for img in images:
+                img_id = img.get('id') or img.get('image_id')
+                if img_id is not None:
+                    new_images[str(img_id)] = img
+            images = new_images
+
         annotations = raw.get('annotations', {})
+        if isinstance(annotations, list):
+            new_anns = {}
+            for ann in annotations:
+                ann_id = ann.get('id')
+                if ann_id is not None:
+                    new_anns[str(ann_id)] = ann
+            annotations = new_anns
+
         img_to_anns = defaultdict(list)
         for ann in annotations.values():
             img_id = ann.get('img_id')
